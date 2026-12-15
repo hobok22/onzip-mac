@@ -2,7 +2,7 @@
 
 맥에서 작업한 파일과 폴더를 윈도우에 전달할 때 쓰는 로컬 ZIP 변환기입니다.
 
-[홈페이지](https://hobok22.github.io/onzip-mac/) · [1.2 베타 다운로드](https://github.com/hobok22/onzip-mac/releases/download/v1.2.0-beta.1/OnZip.dmg)
+[홈페이지](https://hobok22.github.io/onzip-mac/) · [1.2.1 베타 다운로드](https://github.com/hobok22/onzip-mac/releases/download/v1.2.1-beta.1/OnZip.dmg)
 
 ## 설치와 사용
 
@@ -12,7 +12,7 @@ macOS 14 이상용 Universal 앱입니다. DMG를 열고 OnZip을 응용 프로�
 2. 저장 위치를 고릅니다. 일반 파일은 하나로 묶고 ZIP은 각각 변환합니다.
 3. Finder에서 결과물 이름이 시안_WIN.zip처럼 표시되는지 확인합니다.
 
-원본은 기본으로 유지합니다. 휴지통 옵션은 한 번만 적용되며 전체 작업 성공 후 입력 ZIP만 옮깁니다. 중요한 자료는 별도 백업하세요. 앱은 파일을 업로드하지 않습니다.
+원본은 기본으로 유지합니다. 휴지통 옵션을 켜면 앱을 재실행해도 해제할 때까지 유지됩니다. 전체 작업 성공 후 입력 ZIP만 추가 확인 없이 옮깁니다. 중요한 자료는 별도 백업하세요. 앱은 파일을 업로드하지 않습니다.
 
 ## 처리 범위
 

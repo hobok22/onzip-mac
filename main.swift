@@ -6,7 +6,9 @@ class Model: NSObject, ObservableObject, NSApplicationDelegate {
  @Published var folder = defaults.string(forKey:"folder") ?? ""
  @Published var busy=false
  @Published var beside=false
- @Published var trash=false
+ @Published var trash = defaults.bool(forKey:"trashVerifiedZIPs") {
+   didSet { defaults.set(trash, forKey:"trashVerifiedZIPs") }
+ }
  @Published var status=""
  @Published var results=[URL]()
  var window:NSWindow!
@@ -55,7 +57,6 @@ class Model: NSObject, ObservableObject, NSApplicationDelegate {
        attrs[.type] as? FileAttributeType == .typeRegular else {return nil}
      return (src,attrs as NSDictionary)
    } : []
-   trash=false
    busy=true;results=[];status="압축 후 파일별 무결성을 확인하고 있어요."
    let args=["-I","-S","-B",Bundle.main.path(forResource:"convert",ofType:"py")!,out]+files.map{$0.path}
    DispatchQueue.global().async {
@@ -123,7 +124,7 @@ struct Home:View {
  VStack(spacing:16){
  HStack(alignment:.firstTextBaseline){
  Text("온집").font(.system(size:27,weight:.bold))
- Text("OnZip  1.2").font(.title3.bold()).foregroundStyle(.indigo)
+ Text("OnZip  1.2.1").font(.title3.bold()).foregroundStyle(.indigo)
  Spacer()
  Label("내 Mac에서 처리",systemImage:"lock.fill").font(.caption).foregroundStyle(.secondary)
  }
@@ -141,10 +142,10 @@ struct Home:View {
  Button(m.folder.isEmpty ? "폴더 선택":"변경"){m.choose()}.disabled(m.beside)
  }
  Toggle("원본 옆에 저장  ·  파일명_WIN.zip",isOn:$m.beside)
- Toggle("검증 후 원본 ZIP을 휴지통으로 이동 (이번 작업만)",isOn:$m.trash)
+ Toggle("검증 후 원본 ZIP을 휴지통으로 이동 (해제할 때까지)",isOn:$m.trash)
  }.padding(15).background(.primary.opacity(0.045),in:RoundedRectangle(cornerRadius:13)).disabled(m.busy)
  HStack{
- Text(m.trash ? "추가 확인 없이 ZIP만 옮깁니다. 일반 파일과 폴더는 유지됩니다." : m.status.isEmpty ? "원본은 그대로 두고 새 ZIP을 만듭니다." : m.status).lineLimit(2).font(.callout).foregroundStyle(.secondary).help(m.status)
+ Text(m.status.isEmpty ? (m.trash ? "다음 작업에도 적용됩니다. 일반 파일과 폴더는 유지됩니다." : "원본은 그대로 두고 새 ZIP을 만듭니다.") : m.status).lineLimit(2).font(.callout).foregroundStyle(.secondary).help(m.status)
  Spacer()
  if !m.results.isEmpty {Button("Finder에서 보기"){NSWorkspace.shared.activateFileViewerSelecting(m.results)}}
  }.frame(height:38)
